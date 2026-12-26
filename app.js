@@ -2,7 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const svgEl = (tag) => document.createElementNS('http://www.w3.org/2000/svg', tag);
 
@@ -11,6 +11,8 @@ const ID = {
   skip: 'Langsung ke proyek',
   contact: 'Kontak',
   tag: 'Founder yang membangun produk software. Naik motor dan mampir ke tiap produknya.',
+  tagScroll: 'Founder yang membangun produk software. Gulir ke bawah dan motornya jalan.',
+  motion: 'Nyalakan animasi', horn: 'Klakson',
   time: 'Waktu',
   open: 'Buka',
   octafy: 'AI gateway: satu API key untuk banyak model AI, bayar pakai rupiah atau kripto.',
@@ -35,6 +37,8 @@ const ID = {
   more: 'Lihat', pin: 'Pin kamu, geser dengan tombol panah',
 };
 const EN = {
+  tagScroll: 'Founder building software products. Scroll down and the motorbike rides.',
+  horn: 'Honk',
   idle: 'Every route is ready.', route: 'Route', up: 'up', down: 'down',
   sending: (n) => `Sending through route ${n}…`, failed: (n) => `Route ${n} is down, switching…`,
   done: (n) => `Delivered through route ${n}.`, allDown: 'Every route is down. Bring one back first.',
@@ -50,6 +54,14 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
+// Animations follow the device setting, unless the visitor turned them on here.
+const deviceCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = deviceCalm && store.get('motion') !== 'on';
+root.classList.toggle('moving', !calm);
+$('tag').dataset.t = calm ? 'tag' : 'tagScroll';
+$('motion').hidden = !calm;
+$('motion').addEventListener('click', () => { store.set('motion', 'on'); location.reload(); });
+
 let lang = store.get('lang') || (navigator.language.toLowerCase().startsWith('id') ? 'id' : 'en');
 const t = (key) => (lang === 'id' ? ID : EN)[key];
 
@@ -97,14 +109,15 @@ function drawTown() {
   $('flip').setAttribute('transform', `scale(${bike.dir} 1)`);
   document.querySelectorAll('.wheel > g').forEach((w) => w.setAttribute('transform', `rotate(${bike.roll})`));
   placeSky();
+  document.dispatchEvent(new CustomEvent('ride'));
 }
 
 function tick(now) {
   const dt = Math.min(0.04, (now - last) / 1000);
   last = now;
   const gap = bike.target - bike.x;
-  const top = Math.min(560, Math.abs(gap) * 3.2 + 25);
-  bike.v = Math.min(top, bike.v + 900 * dt);
+  const top = Math.min(1500, Math.abs(gap) * 3.6 + 25);
+  bike.v = Math.min(top, bike.v + 2400 * dt);
   const step = Math.min(Math.abs(gap), bike.v * dt);
   bike.x += Math.sign(gap) * step;
   bike.roll += (step / 17) * (180 / Math.PI);
@@ -123,7 +136,7 @@ function tick(now) {
 function rideTo(x) {
   bike.target = clamp(x, 60, WORLD - 60);
   if (Math.abs(bike.target - bike.x) > 1) bike.dir = bike.target > bike.x ? 1 : -1;
-  if (calm.matches) {
+  if (calm) {
     bike.x = bike.target;
     cam.x = camGoal();
     drawTown();
@@ -142,17 +155,19 @@ function showStop() {
   document.querySelectorAll('#stops button').forEach((b, i) => b.setAttribute('aria-pressed', i === stop));
 }
 
-function goStop(i) {
+// motion.js replaces this so that choosing a stop scrolls to it.
+let goStop = (i) => {
   stop = i;
   showStop();
   rideTo(STOPS[i].x);
-}
+};
 
 $('stops').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (b) goStop(Number(b.dataset.i));
 });
 town.addEventListener('click', (e) => {
+  if (e.target.closest('#cat, #bike, [data-tap=coin]')) return;
   const box = town.getBoundingClientRect();
   const x = cam.x + ((e.clientX - box.left) / box.width) * cam.w;
   const i = STOPS.findIndex((s) => x >= s.from && x <= s.to);
@@ -174,6 +189,7 @@ const SKY = [
   [0, [6, 28, 42], [15, 84, 104], 1],
   [4.6, [6, 28, 42], [15, 84, 104], 1],
   [5.8, [255, 160, 140], [255, 226, 178], 0.25],
+  [6.6, [255, 208, 160], [255, 240, 214], 0.1],
   [7.5, [79, 192, 214], [211, 243, 234], 0],
   [16, [79, 192, 214], [211, 243, 234], 0],
   [17.6, [255, 138, 92], [255, 216, 150], 0.1],
@@ -242,7 +258,7 @@ const octagon = (r) => `M${Array.from({ length: 8 }, (_, i) => {
   return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
 }).join('L')}Z`;
 const routes = Array.from({ length: 8 }, (_, i) => ({ up: i !== 1 }));
-let nextRoute = 0;
+let nextRoute = 1; // start at the route that is down, to show the switch
 let sending = false;
 let delivered = -1;
 let logText = () => t('idle');
@@ -282,7 +298,7 @@ nodes.forEach((n, i) => {
 // Moves the request dot along a spoke, between two distances from the hub.
 const travel = (i, from, to) => new Promise((done) => {
   const start = performance.now();
-  const length = calm.matches ? 0 : 420;
+  const length = calm ? 0 : 420;
   const step = (now) => {
     const f = length ? clamp((now - start) / length, 0, 1) : 1;
     const [x, y] = at(i, from + (to - from) * f);

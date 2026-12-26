@@ -20,6 +20,7 @@
 <body>
 <a class="skip" href="#octafy" data-t="skip">Skip to projects</a>
 
+<div id="ride">
 <header class="hero" id="top">
   <nav aria-label="Main">
     <a class="p" href="#octafy">Octafy</a>
@@ -27,12 +28,14 @@
     <a class="p" href="#kryptoiz">Kryptoiz</a>
     <a class="p" href="#sharelok">Sharelok</a>
     <a href="#contact" data-t="contact">Contact</a>
+    <span id="purse" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d9992a"/><circle cx="11" cy="12" r="10" fill="#ffc533"/></svg><b id="coins"></b></span>
     <button id="lang" type="button" lang="id" aria-label="Ganti ke Bahasa Indonesia">ID</button>
   </nav>
 
   <div class="intro">
     <h1>Angga Pratama</h1>
-    <p data-t="tag">Founder building software products. Take the motorbike to each one.</p>
+    <p id="tag" data-t="tag">Founder building software products. Take the motorbike to each one.</p>
+    <button class="btn" id="motion" type="button" data-t="motion" hidden>Turn on animations</button>
   </div>
 
   <svg id="town" viewBox="0 0 1500 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated street with four stops: the Octafy shophouse, the EmakPay stall, the Kryptoiz payment office and the Sharelok map pin">
@@ -47,6 +50,7 @@
     <g id="sun"><circle r="74" fill="#fff" opacity=".2"/><circle r="46" fill="#fff3c4"/></g>
     <g id="moon"><circle r="34" fill="#eaf6f2"/><circle cx="-10" cy="-8" r="7" fill="#c6dcd8"/><circle cx="11" cy="9" r="10" fill="#c6dcd8"/></g>
 
+    <g id="fire"></g>
     <g class="clouds" fill="#fff">
       <path d="M90 150c0-24 34-30 44-12 12-26 56-20 56 8 26-4 34 26 8 28H98c-26 0-28-24-8-24Z"/>
       <path d="M1010 104c0-20 30-26 40-10 10-24 52-18 52 8 24-4 32 24 8 26h-96c-24 0-24-24-4-24Z"/>
@@ -63,8 +67,10 @@
       <!-- palms -->
       <g id="palm" transform="translate(70 470)">
         <path style="--c:#8a5a3c" d="M-9 0C-4-90 0-160 22-232l12 4C16-160 12-80 13 0Z"/>
+        <g transform="translate(28 -230)"><g class="sway"><g transform="translate(-28 230)">
         <path style="--c:#17805f" d="M28-230C-10-282-70-270-96-226c40-18 80-16 124-4ZM28-230c-30-20-88 10-96 62 26-32 56-48 96-62Z"/>
         <path style="--c:#2aa574" d="M28-230c10-58 74-74 112-38-42-4-74 10-112 38ZM28-230c40-20 94 12 98 66-24-36-52-54-98-66ZM28-230c-20-40-2-88 34-100-10 34-14 60-34 100Z"/>
+        </g></g></g>
         <circle style="--c:#d58a2e" cx="20" cy="-218" r="11"/><circle style="--c:#b9701d" cx="38" cy="-214" r="11"/>
       </g>
       <use href="#palm" transform="translate(905 14) scale(.96)"/>
@@ -113,7 +119,7 @@
       <path style="--c:#ff7fa8" d="M728 372c-6-36 8-58 32-58s38 22 32 58c-10 14-54 14-64 0Z"/>
       <ellipse style="--c:#c98658" cx="760" cy="344" rx="18" ry="20"/>
       <path class="line2" d="M750 342q3-4 6 0M764 342q3-4 6 0M752 352q8 8 16 0"/>
-      <path style="--c:#c98658" d="M796 392c16-6 22-20 22-30l10 2c0 20-10 36-28 42Z"/>
+      <g transform="translate(796 396)"><g class="wave"><path style="--c:#c98658" d="M0-4c16-6 22-20 22-30l10 2c0 20-10 36-28 42Z"/></g></g>
       <!-- counter -->
       <path style="--c:#2aa574" d="M580 404h360v66H580Z"/><path style="--c:#17805f" d="M580 404h360v10H580ZM700 414h5v56h-5ZM820 414h5v56h-5Z"/>
       <g><path style="--c:#e6f5f0" d="M622 372h28v32h-28ZM656 376h26v28h-26ZM866 372h30v32h-30Z"/><path style="--c:#d58a2e" d="M625 384h22v20h-22ZM869 386h24v18h-24Z"/><path style="--c:#ee5a40" d="M619 367h34v7h-34ZM653 371h32v7h-32ZM863 367h36v7h-36Z"/><path style="--c:#fff1dd" d="M659 388h20v16h-20Z"/></g>
@@ -130,7 +136,7 @@
       <path class="shade" d="M1345 470l66 14h-292l-34-14Z"/>
       <path style="--c:#12a596" d="M1085 160h260v310h-260Z"/><path style="--c:#0b7d73" d="M1313 160h32v310h-32Z"/>
       <path style="--c:#fff1dd" d="M1073 146h284v18h-284Z"/><path style="--c:#d9c4a4" d="M1073 160h284v6h-284Z"/>
-      <path style="--c:#56646a" d="M1207 130h16v18h-16Z"/><circle style="--c:#d9992a" cx="1219" cy="92" r="44"/><circle style="--c:#ffc533" cx="1213" cy="92" r="44"/><circle style="--c:#ffe08a" cx="1213" cy="92" r="32"/><path style="--c:#b9701d" d="M1200 72h9v16l14-16h12l-17 19 18 21h-12l-15-18v18h-9Z"/>
+      <path style="--c:#56646a" d="M1207 130h16v18h-16Z"/><g transform="translate(1213 92)"><g data-tap="coin"><g transform="translate(-1213 -92)"><circle style="--c:#d9992a" cx="1219" cy="92" r="44"/><circle style="--c:#ffc533" cx="1213" cy="92" r="44"/><circle style="--c:#ffe08a" cx="1213" cy="92" r="32"/><path style="--c:#b9701d" d="M1200 72h9v16l14-16h12l-17 19 18 21h-12l-15-18v18h-9Z"/></g></g></g>
       <path style="--c:#fff" d="M1137 176h159v159h-159Z"/><path shape-rendering="crispEdges" style="--c:#14262b" fill-rule="evenodd" d="M1149 188h45v45h-45ZM1158 197v27h27v-27ZM1165 204h13v13h-13ZM1239 188h45v45h-45ZM1248 197v27h27v-27ZM1255 204h13v13h-13ZM1149 278h45v45h-45ZM1158 287v27h27v-27ZM1165 294h13v13h-13Z"/><path style="--c:#14262b" d="M1149 233h15v15h-15ZM1149 263h15v15h-15ZM1164 248h15v15h-15ZM1164 263h15v15h-15ZM1179 248h15v15h-15ZM1194 188h15v15h-15ZM1194 203h15v15h-15ZM1194 218h15v15h-15ZM1194 233h15v15h-15ZM1194 263h15v15h-15ZM1194 278h15v15h-15ZM1194 293h15v15h-15ZM1194 308h15v15h-15ZM1209 188h15v15h-15ZM1209 218h15v15h-15ZM1209 233h15v15h-15ZM1209 248h15v15h-15ZM1209 278h15v15h-15ZM1209 308h15v15h-15ZM1224 203h15v15h-15ZM1224 233h15v15h-15ZM1224 293h15v15h-15ZM1224 308h15v15h-15ZM1239 248h15v15h-15ZM1239 263h15v15h-15ZM1254 248h15v15h-15ZM1254 263h15v15h-15ZM1254 293h15v15h-15ZM1269 233h15v15h-15Z"/>
       <path style="--c:#14262b" d="M1106 348h204v36h-204Z"/><text class="sign" x="1208" y="377">KRYPTOIZ</text>
       <path class="glass" d="M1108 398h92v50h-92ZM1220 398h70v72h-70Z"/><path style="--c:#fff1dd" d="M1100 446h108v8h-108ZM1253 398h4v72h-4Z"/>
@@ -144,9 +150,9 @@
       <path style="--c:#c8402a" d="M1238 306l44-62h96l44 62Z"/><path style="--c:#ee5a40" d="M1238 306l44-62h50l-10 62Z"/>
       <path style="--c:#14262b" d="M1328 306h4v18h-4Z"/><circle class="bulb" cx="1330" cy="330" r="8"/>
       <ellipse style="--c:#2b8fae" cx="1160" cy="470" rx="74" ry="11"/><ellipse style="--c:#7fd3e3" cx="1160" cy="468" rx="50" ry="7"/>
-      <path class="pinbody" fill="url(#pin)" d="M1160 468c-14-62-88-104-88-184a88 88 0 0 1 176 0c0 80-74 122-88 184Z"/>
+      <g data-tap="pin"><path class="pinbody" fill="url(#pin)" d="M1160 468c-14-62-88-104-88-184a88 88 0 0 1 176 0c0 80-74 122-88 184Z"/>
       <circle style="--c:#fff6e6" cx="1160" cy="284" r="44"/>
-      <path class="line2" d="M1145 279v-6M1175 279v-6M1140 294q20 20 40 0"/>
+      <path class="line2" d="M1145 279v-6M1175 279v-6M1140 294q20 20 40 0"/></g>
       <path style="--c:#17586b" d="M1066 378h188v44h-188Z"/><path style="--c:#fff6e6" d="M1070 382h180v36h-180Z"/><path style="--c:#17586b" d="M1073 385h174v30h-174Z"/><text class="sign small" x="1160" y="409">SHARELOK</text>
       </g>
 
@@ -155,14 +161,15 @@
       <use href="#pot" x="-318"/><use href="#pot" x="600"/>
       <g id="lamp"><path style="--c:#17586b" d="M1008 470V270q0-24 24-24h10v7h-10q-17 0-17 17v200ZM1036 250h36l-8-12h-20Z"/></g>
       <use href="#lamp" x="-950"/><use href="#lamp" x="830"/>
-      <g id="cat"><path style="--c:#d58a2e" d="M552 470c-2-20 4-30 16-30 14 0 18 12 18 30ZM556 446c-10-4-10-22-4-28l8 6h10l8-6c6 8 4 24-6 28ZM584 468c16 0 16-16 12-26l6-2c8 16 2 36-18 34Z"/></g>
+      <g id="cat" data-tap="cat"><path style="--c:#d58a2e" d="M552 470c-2-20 4-30 16-30 14 0 18 12 18 30ZM556 446c-10-4-10-22-4-28l8 6h10l8-6c6 8 4 24-6 28ZM584 468c16 0 16-16 12-26l6-2c8 16 2 36-18 34Z"/></g>
     </g>
 
     <g class="lit"><circle cx="1054" cy="256" r="110" fill="url(#glow)"/><circle cx="104" cy="256" r="110" fill="url(#glow)"/><circle cx="1730" cy="330" r="80" fill="url(#glow)"/><circle cx="1884" cy="256" r="110" fill="url(#glow)"/><circle cx="1213" cy="92" r="90" fill="url(#glow)"/><ellipse cx="760" cy="372" rx="190" ry="80" fill="url(#glow)"/><circle cx="290" cy="240" r="130" fill="url(#glow)"/></g>
 
     <g class="dash"><path d="M-1000 530H2500"/></g>
+    <g id="loot"></g>
 
-    <g id="bike"><g id="flip">
+    <g id="bike" data-tap="bike"><g id="flip"><g id="rider">
       <ellipse cx="0" cy="2" rx="70" ry="6" fill="#0b1a1f" opacity=".45"/>
       <path class="beam" d="M60-58L230-24V0H150Z"/>
       <g class="wheel" transform="translate(-42 -18)"><g><circle r="17" fill="none" stroke="#11191c" stroke-width="7"/><path d="M-14 0H14M0-14V14" stroke="#c9d6d6" stroke-width="2.5"/></g></g>
@@ -173,7 +180,7 @@
       <path d="M-26-54q22-8 28 4l6 26h12v7H-2l-10-26Z" fill="#24507a"/>
       <path d="M-38-54c-2-30 6-48 22-48 14 0 16 22 10 48Z" fill="#fff"/><path d="M-14-94l20 18 16-6 3 7-20 10-24-18Z" fill="#a9653f"/><path d="M-20-100q12-2 14 12l-10 8q-10-8-4-20Z" fill="#dfe9e6"/>
       <circle cx="-8" cy="-114" r="13" fill="#a9653f"/><path d="M-26-112c-2-28 34-30 34-8l-14 2-4 14q-12 2-16-8Z" fill="#ee4a34"/>
-    </g></g>
+    </g></g></g>
   </svg>
 
   <div class="dash-panel">
@@ -185,6 +192,7 @@
       <input id="time" type="range" min="0" max="1439" step="5" value="540"></label>
   </div>
 </header>
+</div>
 
 <main>
   <section class="band octafy" id="octafy">
@@ -266,6 +274,8 @@
   </section>
 </main>
 <footer class="band"><span>Angga Pratama</span><a href="#top" data-t="top">Back to the street</a></footer>
+<div id="trail" hidden><i></i><button type="button" id="mini"><svg viewBox="-76 -134 160 140" aria-hidden="true"><use href="#rider"/></svg></button></div>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
